@@ -27,6 +27,14 @@ uvicorn app.main:app --reload --port 8000
 
 Set a unique `SECRET_KEY` in `.env`. Serve `trusted-hand-user.html` from the repository root using a local web server, then open it in a browser. The frontend defaults to `http://localhost:8000/api/v1`; an alternate API URL can be supplied as the `api` query parameter.
 
+Keep the backend running in the first terminal. In a second terminal, from the repository root, run:
+
+```powershell
+python -m http.server 5173 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:5173/trusted-hand-user.html?api=http://127.0.0.1:8000/api/v1` (do not open the HTML as a `file://` URL). In demo mode, borrower sign-in is `Priya Sharma` / `Demo@123`; registration email codes are shown on screen.
+
 Run tests from `trusted-hand-backend\th` with `python -m pytest`.
 
 ## Deployment
