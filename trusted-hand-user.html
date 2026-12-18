@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trusted Hand – lending platform</title>
+<meta name="claude:search" content="Interactive prototype of Trusted Hand, an AI-powered lending platform for India, in a midnight navy and royal blue fintech design. Borrower app: sign in with name and password or register through PAN, Aadhaar, financial profile and face steps, then use the dashboard, loan application, EMI calculator, credit score, repayments and documents.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--mn:#101B35;--dn:#172746;--rb:#3156D9;--eb:#4778F5;--sb:#EAF0FF;--ow:#F7F9FC;--tx:#18243A;--tx2:#718096;--bd:#E2E8F0;--ok:#159B72;--warn:#E5A23B;--err:#DC5151;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--ow);color:var(--tx);font-size:14.5px;line-height:1.5;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid rgba(71,120,245,.45);outline-offset:2px}
+.hide{display:none!important}
+#splash{position:fixed;inset:0;background:var(--mn);display:grid;place-items:center;z-index:50;cursor:pointer;text-align:center;color:#fff;padding:20px}
+.logo{width:104px;height:104px;border-radius:28px;background:var(--rb);display:grid;place-items:center;font-weight:800;font-size:42px;letter-spacing:-2px;margin:0 auto;box-shadow:0 0 70px rgba(71,120,245,.55);animation:rev 1.3s cubic-bezier(.2,.8,.2,1) both}
+.sn{font-weight:700;letter-spacing:3px;margin-top:26px;animation:fd 1s .6s both}
+.tg{color:#A9B8DA;margin-top:8px;animation:fd 1s 1.1s both}
+@keyframes rev{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#auth{min-height:100vh;background:var(--mn);display:grid;place-items:center;padding:20px}
+.ac{background:#fff;border-radius:16px;width:100%;max-width:440px;padding:34px;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.ac.w{max-width:660px}
+.ac h1{font-size:24px;color:var(--mn);letter-spacing:-.4px}
+.sub{color:var(--tx2);margin:4px 0 20px}
+.mk{width:46px;height:46px;border-radius:13px;background:var(--rb);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:16px}
+.lbl{font-weight:600;font-size:13px;color:var(--dn);display:block;margin:14px 0 6px}
+.inp{width:100%;padding:11px 13px;border:1.5px solid var(--bd);border-radius:10px;background:#fff;transition:.15s}
+.inp:focus{outline:none;border-color:var(--rb);box-shadow:0 0 0 4px rgba(49,86,217,.14)}
+.inp.bad{border-color:var(--err)}
+.pw{position:relative}.pw button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--rb);font-weight:600;cursor:pointer;font-size:13px;padding:6px}
+.err{color:var(--err);font-size:13px;margin-top:6px;min-height:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rb);color:#fff;border:1.5px solid var(--rb);border-radius:10px;padding:11px 20px;font-weight:700;cursor:pointer;transition:.15s}
+.btn:hover{background:#2745b8;box-shadow:0 6px 16px rgba(49,86,217,.28)}
+.btn:disabled{opacity:.55;cursor:default;box-shadow:none}
+.btn.sec{background:#fff;color:var(--rb)}.btn.sec:hover{background:var(--sb);box-shadow:none}
+.btn.full{width:100%;margin-top:16px}.btn.sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.btn.light{background:#fff;color:var(--mn);border-color:#fff}.btn.light:hover{background:var(--sb)}
+.link{color:var(--rb);font-weight:600;cursor:pointer;background:none;border:0;padding:0}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px}.chk input{accent-color:var(--rb);width:16px;height:16px}
+.sp{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.note{font-size:12.5px;color:var(--tx2);text-align:center;margin-top:14px}
+.sim{background:var(--sb);color:var(--dn);border-radius:10px;padding:10px 12px;font-size:12.5px;margin:12px 0}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0 12px}
+.role-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:180px;padding:16px;border:1.5px solid var(--bd);border-radius:12px;background:#fff;text-align:left;cursor:pointer;transition:.15s}
+.role-card:hover{border-color:var(--rb);background:var(--sb);transform:translateY(-2px)}
+.role-card b{color:var(--mn);font-size:15px}.role-card small{color:var(--tx2);font-size:12px;line-height:1.45}
+.role-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--mn);color:#fff;font-weight:800}
+.stp{display:flex;gap:4px;margin-bottom:22px}
+.stp div{flex:1;text-align:center;font-size:11px;color:var(--tx2)}
+.stp b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sb);color:var(--tx2);margin:0 auto 4px;font-size:12px}
+.stp .on b{background:var(--rb);color:#fff}.stp .on{color:var(--mn);font-weight:600}.stp .dn b{background:var(--ok);color:#fff}
+.meter{display:flex;gap:4px;margin-top:8px}.meter i{flex:1;height:4px;border-radius:9px;background:var(--bd)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.f2 .full{grid-column:1/-1}
+.face{width:180px;height:180px;border-radius:50%;margin:12px auto;border:3px dashed var(--rb);background:var(--sb);display:grid;place-items:center;position:relative;overflow:hidden}
+.face svg{width:84px;stroke:var(--rb);fill:none;stroke-width:1.5}
+.face.sc::after{content:"";position:absolute;left:0;right:0;height:3px;background:var(--eb);box-shadow:0 0 14px var(--eb);animation:scn 1.1s ease-in-out infinite alternate}
+.face.ok{border-style:solid;border-color:var(--ok);background:#E5F5EF}
+@keyframes scn{from{top:8%}to{top:92%}}
+.pg{height:6px;background:var(--sb);border-radius:9px;overflow:hidden;margin:16px 0}.pg i{display:block;height:100%;background:var(--rb);width:0;transition:width 1.8s linear}
+.tick{width:76px;height:76px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 16px;animation:rev .7s both}
+.tick svg{width:38px;stroke:#fff;fill:none;stroke-width:3}
+/* app */
+#app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:#fff;border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--mn);padding:0 8px 16px;font-size:16px}
+.brand b{width:34px;height:34px;border-radius:9px;background:var(--mn);color:#fff;display:grid;place-items:center;font-size:14px}
+.nav{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;border:0;background:none;color:var(--dn);font-weight:600;cursor:pointer;text-align:left;width:100%;transition:.15s;font-size:14px}
+.nav svg{width:18px;height:18px;stroke:var(--rb);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.nav:hover{background:var(--sb)}.nav.on{background:var(--mn);color:#fff}.nav.on svg{stroke:#fff}
+.nav.lo{margin-top:auto}
+.top{background:#fff;border-bottom:1px solid var(--bd);padding:12px 26px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5}
+.top h2{font-size:17px;color:var(--mn)}
+.tl{display:flex;align-items:center;gap:10px}
+.menu{display:none;border:1.5px solid var(--bd);background:#fff;border-radius:9px;width:38px;height:38px;cursor:pointer}
+.ib{position:relative;border:0;background:var(--sb);width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.ib svg{width:18px;stroke:var(--rb);fill:none;stroke-width:1.8}
+.ib i{position:absolute;top:6px;right:7px;width:8px;height:8px;background:var(--err);border-radius:50%;border:2px solid #fff}
+.av{width:36px;height:36px;border-radius:50%;background:var(--rb);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.pi{line-height:1.2;text-align:right}.pi small{color:var(--tx2)}
+.page{padding:26px;max-width:1140px}
+.fx{animation:pgfx .25s ease both}@keyframes pgfx{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px;margin-bottom:16px}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:20px;box-shadow:0 1px 6px rgba(16,27,53,.04);min-width:0}
+.card h3{color:var(--mn);font-size:15px;margin-bottom:12px}
+.stat small{color:var(--tx2)}.stat b{display:block;font-size:23px;color:var(--mn);letter-spacing:-.4px}
+.hero{background:var(--mn);color:#fff;border:0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.hero h3{color:#fff;font-size:20px;margin:0 0 4px}.hero p{color:#B9C6E4}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.b-ok{background:#E3F5EE;color:#0E7554}.b-warn{background:#FDF1DC;color:#8A5A00}.b-err{background:#FBE8E8;color:#B73A3A}.b-info{background:var(--sb);color:var(--rb)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12.5px;color:var(--tx2);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid var(--bd)}tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto}
+.empty{text-align:center;color:var(--tx2);padding:26px 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.row:last-child{border-bottom:0}
+.bar{height:7px;border-radius:9px;background:var(--sb);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;border-radius:9px}
+.big{font-size:34px;font-weight:800;color:var(--rb);letter-spacing:-1px}
+input[type=range]{width:100%;accent-color:var(--rb)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1.5px solid var(--bd);background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer}.chip.on{background:var(--sb);border-color:var(--rb);color:var(--rb)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--tx2);word-break:break-all}
+.tlm{border-left:2px solid var(--sb);margin-left:6px;padding-left:16px}.tlm div{position:relative;padding-bottom:14px}.tlm div::before{content:"";position:absolute;left:-23px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--rb);border:2px solid #fff}
+.tg2{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--bd)}
+.ov{display:none}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--mn);color:#fff;padding:11px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1000px){.g4,.g5{grid-template-columns:repeat(2,1fr)}.g2,.g3{grid-template-columns:1fr}}
+@media(max-width:820px){
+#app{display:block}
+aside{position:fixed;left:0;top:0;bottom:0;width:264px;z-index:30;transform:translateX(-100%);transition:transform .25s;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+body.open aside{transform:none}
+body.open .ov{display:block;position:fixed;inset:0;background:rgba(16,27,53,.5);z-index:25}
+.menu{display:block}.pi{display:none}.top{padding:10px 14px}.page{padding:16px 14px}
+.ac{padding:24px 18px}.f2{grid-template-columns:1fr}.stp span{display:none}.roles{grid-template-columns:1fr}.role-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="splash"><div><div class="logo">TH</div><div class="sn">TRUSTED HAND</div><div class="tg">Building Financial Trust, One Loan at a Time.</div></div></div>
+<div id="auth" class="hide"><div class="ac" id="ac"></div></div>
+<div id="app" class="hide"><aside id="side"></aside><div class="ov" onclick="document.body.classList.remove('open')"></div><main><div class="top"><div class="tl"><button class="menu" aria-label="Open menu" onclick="document.body.classList.add('open')"><svg width="18" height="18" viewBox="0 0 24 24" stroke="#3156D9" stroke-width="2" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><h2 id="ttl"></h2></div><div class="tl"><button class="ib" id="notif-button" aria-label="Notifications" onclick="go('notif')"><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0112 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 004 0"/></svg><i></i></button><div class="pi"><b id="un"></b><br><small id="ur"></small></div><div class="av" id="ua"></div></div></div><div class="page" id="page"></div></main></div>
+<div id="toast" role="status"></div>
+<script>
+/* ---- API configuration ---- */
+const CFG={BASE:(new URLSearchParams(location.search).get('api')||'http://localhost:8000/api/v1').replace(/\/$/,'')};
+const D={
+kpi:{Borrower:[['Total borrowed','₹3,20,000'],['Active loans','1'],['Outstanding','₹1,20,000'],['Next EMI','₹10,840 · 05 Jan']],
+Lender:[['Funds lent','₹18.4L'],['Returns earned','₹1.9L'],['Active loans','24'],['Pending requests','3']],
+Admin:[['Registered users','12,480'],['Pending verifications','3'],['Total loans','1,946'],['Disbursed','₹4.2Cr'],['Default rate','2.1%']],
+Auditor:[]},
+apps:[['TH-A104','Business','₹2,00,000','12 mo','Under review'],['TH-A097','Medical','₹60,000','6 mo','Approved'],['TH-A071','Education','₹1,20,000','18 mo','Approved']],
+loans:[['TH-L042','₹1,20,000','₹10,840','05 Jan 2027','Active']],
+sched:[['05 Dec 2026','₹10,840','Paid'],['05 Jan 2027','₹10,840','Upcoming'],['05 Feb 2027','₹10,840','Scheduled'],['05 Mar 2027','₹10,840','Scheduled']],
+pay:[['05 Dec 2026','TH-L042','₹10,840','UPI','Paid'],['05 Nov 2026','TH-L042','₹10,840','UPI','Paid'],['05 Oct 2026','TH-L042','₹10,840','Net banking','Paid']],
+docs:[['PAN card','12 Nov','Verified'],['Aadhaar (simulated)','12 Nov','Verified'],['Bank statement','16 Dec','In review'],['Address proof','—','Missing']],
+agr:[['TH-L042','Signed','12 Nov 2026'],['TH-L031','Signed','02 Jun 2026']],
+notif:[['EMI of ₹10,840 is due on 05 Jan','Today'],['Bank statement is under review','Yesterday'],['Application TH-A104 moved to review','2 days ago']],
+verif:[['PAN','Verified'],['Aadhaar (simulated)','Verified'],['Financial profile','Verified'],['Face check (simulated)','Verified'],['Address proof','Missing']],
+reqs:[{id:'TH-A110',n:'Rohan Mehra',amt:'₹75,000',score:702,risk:'Medium',p:'Business',inc:'₹48,000',why:['Steady income for 3 years','Utilisation is 54%, a little high','One late payment in 2025'],st:'Pending'},{id:'TH-A108',n:'Ananya Rao',amt:'₹2,00,000',score:781,risk:'Low',p:'Education',inc:'₹92,000',why:['No missed payments','Low existing debt','Strong income to EMI ratio'],st:'Pending'},{id:'TH-A105',n:'Imran Khan',amt:'₹3,50,000',score:611,risk:'High',p:'Personal',inc:'₹38,000',why:['EMI would exceed 45% of income','Short credit history','Two existing loans'],st:'Pending'}],
+lb:[['Rohan Mehra','702','Medium','1 loan'],['Ananya Rao','781','Low','2 loans'],['Imran Khan','611','High','2 loans']],
+lact:[['TH-L042','Priya Sharma','₹1,20,000','05 Jan','On track'],['TH-L038','Karan Joshi','₹60,000','07 Jan','On track'],['TH-L021','Sana Begum','₹90,000','Overdue 6 days','Late']],
+lrep:[['05 Jan','TH-L042','₹10,840','Upcoming'],['07 Jan','TH-L038','₹5,420','Upcoming'],['29 Dec','TH-L021','₹8,100','Late']],
+ausers:[['Priya Sharma','Borrower','Verified'],['Arjun Mehta','Lender','Verified'],['Anita Rao','Borrower','Pending']],
+kyc:[['Anita Rao','PAN + Aadhaar'],['Vikram Thakur','Face check'],['Sana Begum','PAN']],
+aloans:[['TH-L042','Priya Sharma','₹1,20,000','Active'],['TH-L038','Karan Joshi','₹60,000','Active'],['TH-A110','Rohan Mehra','₹75,000','Pending']],
+prod:[['Personal loan','₹25,000 – ₹5,00,000','14.4%','6–36 mo','Active'],['Education loan','₹50,000 – ₹10,00,000','11.5%','12–60 mo','Active'],['Agri loan','₹20,000 – ₹3,00,000','9.8%','6–24 mo','Active']],
+vol:[['Jul','Aug','Sep','Oct','Nov','Dec'],[3.1,3.4,3.3,3.8,4,4.2]]};
+/* ---- presentation helpers ---- */
+const auth={
+remember(n){try{n?localStorage.setItem('th_name',n):localStorage.removeItem('th_name')}catch(e){}},
+remembered(){try{return localStorage.getItem('th_name')||''}catch(e){return ''}}};
+const API_TOKEN='th_token';
+const api=async(method,path,body)=>{
+ const headers={};let payload;
+ try{const t=sessionStorage.getItem(API_TOKEN);if(t)headers.Authorization='Bearer '+t}catch(e){}
+ if(body instanceof FormData)payload=body;
+ else if(body!==undefined){headers['Content-Type']='application/json';payload=JSON.stringify(body)}
+ let response;
+ try{response=await fetch(CFG.BASE+path,{method,headers,body:payload})}
+ catch(e){throw new Error('Cannot reach the Trusted Hand server. Start the backend and check the API URL.')}
+ if(response.status===204)return null;
+ const data=await response.json().catch(()=>({}));
+ if(response.status===401){try{sessionStorage.removeItem(API_TOKEN)}catch(e){}if(user){user=null;reg=null;mode='login';$('#app').classList.add('hide');$('#auth').classList.remove('hide');draw();toast('Your session expired. Please sign in again.')}}
+ if(!response.ok)throw new Error(data.detail||'Request failed ('+response.status+').');
+ return data;
+};
+const apiGet=path=>api('GET',path),apiPost=(path,body={})=>api('POST',path,body);
+const money=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+const $=s=>document.querySelector(s),v=id=>(document.getElementById(id)||{}).value||'';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)};
+const IC={dash:'M3 11l9-8 9 8v10H15v-6H9v6H3z',plus:'M12 5v14M5 12h14',doc:'M6 3h8l4 4v14H6zM14 3v4h4',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',cash:'M3 7h18v10H3zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5',users:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c0-4 4-6 8-6s8 2 8 6',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z',cube:'M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',bell:'M6 9a6 6 0 0112 0c0 6 3 7 3 7H3s3-1 3-7M10 20a2 2 0 004 0',gear:'M12 9a3 3 0 100 6 3 3 0 000-6M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',out:'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',calc:'M6 3h12v18H6zM9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01',search:'M11 4a7 7 0 100 14 7 7 0 000-14M21 21l-5-5'};
+const ic=k=>`<svg viewBox="0 0 24 24"><path d="${IC[k]}"/></svg>`;
+/* ---- splash ---- */
+let user=null,reg=null,role='',selectedRole='borrower',view='',mode='choose';
+const goAuth=()=>{if(!$('#splash').classList.contains('hide')){$('#splash').classList.add('hide');$('#auth').classList.remove('hide');draw()}};
+$('#splash').onclick=goAuth;setTimeout(goAuth,3200);
+/* ---- auth ---- */
+const fld=(id,l,o={})=>`<div class="${o.full?'full':''}"><label class="lbl" for="${id}">${l}</label>${o.opts?`<select class="inp" id="${id}" onchange="${o.ch||''}"><option value="">Select</option>${o.opts.map(x=>`<option ${o.val==x?'selected':''}>${x}</option>`).join('')}</select>`:o.area?`<textarea class="inp" id="${id}" rows="3" maxlength="300"></textarea>`:`<input class="inp" id="${id}" type="${o.t||'text'}" ${o.ph?`placeholder="${o.ph}"`:''} ${o.ml?`maxlength="${o.ml}"`:''} ${o.dis?'disabled':''} value="${esc(o.val||'')}" ${o.ac?`autocomplete="${o.ac}"`:''}>`}</div>`;
+const pw=(id,l,ac)=>`<label class="lbl" for="${id}">${l}</label><div class="pw"><input class="inp" id="${id}" type="password" autocomplete="${ac}" style="padding-right:64px"><button type="button" onclick="tp('${id}',this)">Show</button></div>`;
+function tp(id,b){const e=$('#'+id);e.type=e.type=='password'?'text':'password';b.textContent=e.type=='password'?'Show':'Hide'}
+function bad(m,id){$('#er').textContent=m;if(id){$('#'+id).classList.add('bad');$('#'+id).focus()}}
+const LAB=['Account','Email','PAN','Aadhaar','Profile','Face','Done'];
+const ROLE_LABEL={borrower:'Borrower',lender:'Lender',admin:'Admin'};
+function chooseRole(r){selectedRole=r;mode='login';reg=null;draw()}
+function backToRoles(){mode='choose';reg=null;draw()}
+function fillDemoCredentials(){const name=selectedRole==='borrower'?'Priya Sharma':'Arjun Mehta';$('#ln').value=name;$('#lp').value='Demo@123';$('#lp').focus()}
+function draw(){const c=$('#ac');c.className='ac'+(mode=='reg'?' w':'');let h='';
+if(mode=='choose')h=`<div class="mk">TH</div><h1>Welcome to Trusted Hand</h1><p class="sub">Choose how you want to use the platform.</p><div class="roles"><button class="role-card" onclick="chooseRole('borrower')"><span class="role-mark">B</span><b>Borrower</b><small>Apply for loans and manage repayments.</small><span class="link">Continue as borrower →</span></button><button class="role-card" onclick="chooseRole('lender')"><span class="role-mark">L</span><b>Lender</b><small>Review loan requests and track your portfolio.</small><span class="link">Continue as lender →</span></button><button class="role-card" onclick="chooseRole('admin')"><span class="role-mark">A</span><b>Admin</b><small>Manage users, verifications and products.</small><span class="link">Admin sign in →</span></button></div><p class="note">Lender and admin areas are demo previews. Admin accounts must be provisioned by the system owner.</p>`;
+else if(mode=='login'){const isBorrower=selectedRole==='borrower',roleName=ROLE_LABEL[selectedRole];h=`<button class="link" onclick="backToRoles()">← Choose another role</button><div class="mk" style="margin-top:14px">${roleName[0]}</div><h1>${roleName} sign in</h1><p class="sub">Sign in to your ${roleName.toLowerCase()} account.</p>${fld('ln','Full name',{ac:'username',ph:'Your full name',val:auth.remembered()})}${pw('lp','Password','current-password')}<div class="sp"><label class="chk"><input type="checkbox" id="rm" ${auth.remembered()?'checked':''}>Remember me</label>${isBorrower?`<button class="link" onclick="forgot()">Forgot password?</button>`:''}</div><div class="err" id="er"></div><button class="btn full" onclick="login()" style="margin-top:6px">Sign In</button>${isBorrower?`<p class="note">New to Trusted Hand? <button class="link" onclick="mode='reg';reg=null;draw()">Create borrower account</button></p><p class="note"><button class="link" onclick="resumeEmailVerification()">Verify email</button></p><div class="sim">Demo borrower: <b>Priya Sharma / Demo@123</b><br><button class="link" onclick="fillDemoCredentials()">Use demo login</button></div>`:selectedRole==='lender'?`<div class="sim">Demo lender: <b>Arjun Mehta / Demo@123</b><br><button class="link" onclick="fillDemoCredentials()">Use demo login</button></div>`:`<div class="sim">Admin accounts are created by the system owner. Contact your administrator if you need access.</div>`}`;
+}else{if(!reg)reg={step:1};const s=reg.step;h=`<div class="stp">${LAB.map((l,i)=>`<div class="${i+1<s?'dn':i+1==s?'on':''}"><b>${i+1<s?'✓':i+1}</b><span>${l}</span></div>`).join('')}</div>`+R[s]}
+c.innerHTML=h;const f=c.querySelector('input:not([disabled]),select');if(f&&(mode=='login'||mode=='choose'))f.focus()}
+async function login(){if(!v('ln').trim()||!v('lp'))return bad('Enter your name and password.');try{const r=await apiPost('/auth/login',{name:v('ln').trim(),password:v('lp'),role:selectedRole});if(r.user.role!==selectedRole)throw new Error('This account does not have the selected role.');auth.remember($('#rm').checked?r.user.full_name:'');acceptSession(r)}catch(e){bad(e.message)}}
+async function forgot(){const email=prompt('Enter your registered email address');if(!email)return;try{const r=await apiPost('/auth/forgot-password',{email});toast(r.message)}catch(e){toast(e.message)}}
+function acceptSession(r,registered=false){try{sessionStorage.setItem(API_TOKEN,r.access_token)}catch(e){}const u={name:r.user.full_name,email:r.user.email,role:r.user.role,done:r.onboarding.done};if(u.done){start(u);return}reg={...u,step:r.onboarding.step+1,panOk:r.onboarding.pan_status==='verified',panSent:r.onboarding.pan_status==='otp_sent',aOk:r.onboarding.aadhaar_verified,profileSaved:r.onboarding.profile_saved,faceOk:r.onboarding.face_verified,fs:r.onboarding.face_verified?3:0};mode='reg';$('#app').classList.add('hide');$('#auth').classList.remove('hide');draw();toast(registered?'Email verified. Continue your registration.':'Welcome back. Let’s finish your registration.')}
+async function resumeEmailVerification(){const email=prompt('Enter the email address you registered with');if(!email)return;reg={email:email.trim(),step:2};mode='reg';try{const r=await apiPost('/auth/email/send-otp',{email:reg.email});reg.demoEmailOtp=r.demo_otp||'';draw();toast(r.message)}catch(e){draw();bad(e.message)}}
+const setStep=n=>{reg.step=n;draw()};
+const rule=p=>[p.length>=8,/[a-z]/.test(p),/[A-Z]/.test(p),/\d/.test(p),/[^A-Za-z0-9]/.test(p)];
+function meter(){const s=rule(v('p1')).filter(Boolean).length,c=s<3?'var(--err)':s<5?'var(--warn)':'var(--ok)';$('#mt').innerHTML=[1,2,3,4,5].map(i=>`<i style="background:${i<=s?c:''}"></i>`).join('');$('#ml').textContent=v('p1')?['','Very weak','Weak','Fair','Good','Strong'][s]:''}
+const PF={Salaried:['Employer name','Designation'],'Self-employed':['Business or practice name','Years of experience'],'Business Owner':['Business name','Number of employees'],Student:['Institution','Course'],Freelancer:['Main platforms or clients','Field of work'],Farmer:['Land holding (acres)','Main crop'],Other:['Describe your work','Organisation (if any)']};
+const R={
+1:()=>`<h1>Create your account</h1><p class="sub">Personal details and password.</p><div class="f2">${fld('rn','Full name',{full:1,ac:'name',val:reg.name||''})}${fld('re','Email address',{full:1,t:'email',ac:'email',val:reg.email||''})}<div class="full"><label class="lbl" for="p1">Create password</label><div class="pw"><input class="inp" id="p1" type="password" oninput="meter()" autocomplete="new-password" style="padding-right:64px"><button type="button" onclick="tp('p1',this)">Show</button></div><div class="meter" id="mt"><i></i><i></i><i></i><i></i><i></i></div><small id="ml" style="color:var(--tx2)"></small><div style="font-size:12px;color:var(--tx2);margin-top:2px">At least 8 characters with upper and lower case, a number and a symbol.</div></div><div class="full">${pw('p2','Confirm password','new-password')}</div></div><div class="err" id="er"></div><button class="btn full" onclick="s1()">Continue</button><p class="note">Already registered? <button class="link" onclick="mode='login';draw()">Sign in</button></p>`,
+2:()=>`<h1>Verify your email</h1><p class="sub">Enter the 6-digit code sent to <b>${esc(reg.email)}</b>.</p><div class="sim">Your code expires in 10 minutes.${reg.demoEmailOtp?` Demo code: <b>${reg.demoEmailOtp}</b>`:''}</div>${fld('eo','Email verification code',{ml:6,ph:'6-digit code'})}<div class="sp"><button class="link" onclick="resendEmailCode()">Resend code</button><button class="link" onclick="mode='login';reg=null;draw()">Back to sign in</button></div><div class="err" id="er"></div><button class="btn full" onclick="verifyEmail()">Verify email</button>`,
+3:()=>`<h1>Verify your PAN</h1><p class="sub">Status: ${reg.panOk?'<span class="badge b-ok">Verified</span>':reg.panSent?'<span class="badge b-warn">OTP sent</span>':'<span class="badge b-err">Not verified</span>'}</p><div class="sim">Simulated verification. No government PAN check is made.${reg.demoOtp?` Demo OTP: <b>${reg.demoOtp}</b>`:''}</div>${fld('pn','PAN ID',{ph:'ABCDE1234F',ml:10,dis:reg.panSent,val:reg.pan||''})}${reg.panSent&&!reg.panOk?`<div class="sp"><button class="link" onclick="reg.panSent=false;draw()">Edit PAN</button><button class="link" onclick="s2a()">Resend OTP</button></div>${fld('po','PAN OTP',{ml:6,ph:'6-digit OTP'})}`:''}<div class="err" id="er"></div>${!reg.panSent?`<button class="btn full" onclick="s2a()">Send PAN OTP</button>`:reg.panOk?'':`<button class="btn full" onclick="s2b()">Verify PAN</button>`}`,
+4:()=>`<h1>Aadhaar verification</h1><p class="sub">Status: ${reg.aOk?'<span class="badge b-ok">Verified (simulated)</span>':'<span class="badge b-warn">Not started</span>'}</p><p>We confirm your identity to keep lenders and borrowers safe and to meet KYC rules. Verification is secure and your details stay protected.</p><div class="sim">This step is simulated. Do not enter a real Aadhaar number or OTP. No UIDAI authentication takes place.</div><div class="pg" id="pgb"><i></i></div><div class="err" id="er"></div>${reg.aOk?`<button class="btn full" onclick="setStep(5)">Continue</button>`:`<button class="btn full" id="ab" onclick="s3()">Continue to verification</button>`}`,
+5:()=>{const p=reg.prof||'',x=PF[p]||['',''];return `<h1>Financial profile</h1><p class="sub">This helps our AI assess affordability fairly.</p><div class="f2">${fld('pf','Profession',{opts:Object.keys(PF),val:p,ch:'reg.prof=this.value;keep();draw()',full:1})}${p?fld('x1',x[0])+fld('x2',x[1]):''}${fld('in','Monthly income (₹)',{t:'number'})}${fld('is','Income source',{opts:['Salary','Business income','Freelance payments','Family support','Scholarship or stipend','Agriculture','Other']})}${fld('ed',p=='Student'?'Years of study left':'Employment duration (years)',{t:'number'})}${fld('ex','Monthly expenses (₹)',{t:'number'})}${fld('ob','Existing loan obligations (₹ per month)',{t:'number'})}${fld('lp2','Loan purpose',{opts:['Education','Medical','Business','Personal','Home Renovation','Agriculture','Other']})}${fld('la','Requested loan amount (₹)',{t:'number'})}${fld('lt','Preferred tenure',{opts:['6 months','12 months','18 months','24 months','36 months']})}${fld('fd','Brief financial description',{area:1,full:1})}</div><div class="err" id="er"></div><div class="sp"><button class="btn sec" onclick="setStep(4)">Back</button><button class="btn" onclick="s4()">Continue</button></div>`},
+6:()=>{const f=reg.faceOk?3:(reg.fs||0);return `<h1>Face authentication</h1><p class="sub">${['Allow camera access to start.','Place your face inside the frame.','Scanning…','Face verified.'][f]}</p><div class="sim">Simulated. No camera feed is used and no face image or template is stored.</div><div class="face ${f==2?'sc':f==3?'ok':''}">${f==3?'<svg viewBox="0 0 24 24" style="stroke:var(--ok)"><path d="M5 13l4 4L19 7"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>'}</div>${f==0?`<button class="btn full" onclick="reg.fs=1;draw()">Allow camera (simulated)</button>`:f==1?`<button class="btn full" onclick="s5()">Start Verification</button>`:f==3?`<button class="btn full" onclick="setStep(7)">Continue</button>`:''}`},
+7:()=>`<div style="text-align:center"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div><h1>Your Trusted Hand account is ready!</h1><p class="sub">All verification steps are complete (prototype, simulated).</p><div style="text-align:left;max-width:300px;margin:0 auto">${['Email verified','PAN verified','Aadhaar verified (simulated)','Financial profile saved','Face check done (simulated)'].map(x=>`<div class="row"><span>${x}</span><span class="badge b-ok">Done</span></div>`).join('')}</div><div class="err" id="er"></div><button class="btn full" onclick="completeRegistration()">Continue to Dashboard</button></div>`};
+function keep(){['x1','x2','in','is','ed','ex','ob','lp2','la','lt','fd'].forEach(i=>{if($('#'+i))(reg.tmp=reg.tmp||{})[i]=v(i)})}
+async function s1(){const n=v('rn').trim(),e=v('re').trim(),p=v('p1');if(!n)return bad('Enter your full name.','rn');if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e))return bad('Enter a valid email, like name@example.com.','re');if(rule(p).filter(Boolean).length<5)return bad('Password needs 8+ characters, upper and lower case, a number and a symbol.','p1');if(p!==v('p2'))return bad('Passwords do not match.','p2');try{const r=await apiPost('/auth/register',{full_name:n,email:e,password:p,confirm_password:v('p2')});reg={name:n,email:e,role:'Borrower',step:2,demoEmailOtp:r.demo_otp||''};draw();toast(r.message)}catch(err){bad(err.message)}}
+async function verifyEmail(){const otp=v('eo');if(!/^\d{6}$/.test(otp))return bad('Enter the 6-digit code sent to your email.','eo');try{const r=await apiPost('/auth/email/verify',{email:reg.email,otp});acceptSession(r,true)}catch(e){bad(e.message)}}
+async function resendEmailCode(){try{const r=await apiPost('/auth/email/send-otp',{email:reg.email});reg.demoEmailOtp=r.demo_otp||'';draw();toast(r.message)}catch(e){bad(e.message)}}
+async function s2a(){const p=v('pn').toUpperCase();if(!/^[A-Z]{5}\d{4}[A-Z]$/.test(p))return bad('PAN format is 5 letters, 4 digits, 1 letter, like ABCDE1234F.','pn');try{const r=await apiPost('/onboarding/pan/send-otp',{pan:p});reg.pan=p;reg.panSent=true;reg.demoOtp=r.demo_otp||'';draw();toast(r.message)}catch(e){bad(e.message)}}
+async function s2b(){if(!/^\d{6}$/.test(v('po')))return bad('Enter the 6-digit OTP.','po');try{await apiPost('/onboarding/pan/verify',{otp:v('po')});reg.panOk=true;reg.panSent=false;reg.step=4;draw();toast('PAN verified')}catch(e){bad(e.message)}}
+async function s3(){const b=$('#ab');if(b)b.disabled=true;$('#pgb i').style.width='100%';try{await apiPost('/onboarding/aadhaar/verify');reg.aOk=true;reg.step=5;draw();toast('Identity verified (simulated)')}catch(e){if(b)b.disabled=false;bad(e.message)}}
+async function s4(){keep();const t=reg.tmp||{};for(const [k,l] of [['in','monthly income'],['ex','monthly expenses'],['la','requested amount']])if(!(+t[k]>0))return bad('Enter your '+l+'.',k);if(!reg.prof)return bad('Select your profession.','pf');if(!t.is||!t.lp2||!t.lt)return bad('Complete income source, loan purpose and tenure.');try{await api('PUT','/onboarding/financial-profile',{profession:reg.prof,detail_1:t.x1||null,detail_2:t.x2||null,monthly_income:+t.in,income_source:t.is,employment_years:+(t.ed||0),monthly_expenses:+t.ex,existing_obligations:+(t.ob||0),loan_purpose:t.lp2,requested_amount:+t.la,tenure_months:parseInt(t.lt,10),description:t.fd||null});reg.fin={prof:reg.prof,income:+t.in,exp:+t.ex,obl:+(t.ob||0),amt:+t.la,purpose:t.lp2,tenure:t.lt};reg.profileSaved=true;reg.step=6;draw()}catch(e){bad(e.message)}}
+async function s5(){reg.fs=2;draw();setTimeout(async()=>{try{await apiPost('/onboarding/face/verify');reg.fs=3;reg.faceOk=true;reg.step=7;draw()}catch(e){reg.fs=1;draw();bad(e.message)}},1200)}
+/* ---- app shell ---- */
+const N={Borrower:[['dash','Dashboard','dash'],['apply','Apply for Loan','plus'],['apps','My Applications','doc'],['loans','Active Loans','cash'],['elig','Loan Eligibility','shield'],['emi','EMI Calculator','calc'],['score','Credit Score','chart'],['risk','AI Risk Assessment','chart'],['prof','Financial Profile','users'],['rep','Repayments','cash'],['pay','Payment History','list'],['docs','Documents','doc'],['ver','Verification Status','shield'],['agr','Loan Agreements','doc'],['notif','Notifications','bell'],['me','Profile','users'],['set','Settings','gear']],
+};
+N.Lender=[['dash','Overview','dash'],['requests','Loan requests','doc'],['borrowers','Borrowers','users'],['loans','Active loans','cash'],['repayments','Repayments','list']];
+N.Admin=[['dash','Overview','dash'],['users','Users','users'],['verifications','Verifications','shield'],['loans','Loans','cash'],['products','Loan products','cube']];
+function start(u){user={...u,seed:false,own:{}};role=ROLE_LABEL[String(u.role||selectedRole).toLowerCase()]||'Borrower';view='dash';$('#splash').classList.add('hide');$('#auth').classList.add('hide');$('#app').classList.remove('hide');$('#un').textContent=u.name;$('#ur').textContent=role;$('#ua').textContent=u.name.split(' ').map(x=>x[0]).join('').slice(0,2);render()}
+async function logout(){try{await apiPost('/auth/logout')}catch(e){toast(e.message)}finally{try{sessionStorage.removeItem(API_TOKEN)}catch(e){}user=null;reg=null;role='';selectedRole='borrower';mode='choose';document.body.classList.remove('open');$('#app').classList.add('hide');$('#auth').classList.remove('hide');draw()}}
+function go(x){view=x;document.body.classList.remove('open');render();window.scrollTo(0,0)}
+let loadSequence=0;
+async function loadViewData(key){
+ if(role!=='Borrower')return;
+ const req={
+ dash:async()=>{user.dashboard=await apiGet('/borrower/dashboard');user.score=user.dashboard.credit_score;user.riskData={factors:user.dashboard.risk_factors};user.verifications=user.dashboard.verification;},
+ apps:async()=>{user.own.apps=(await apiGet('/borrower/applications')).map(a=>[a.code,a.purpose,money(a.amount),a.tenure_months+' mo',a.status]);},
+ loans:async()=>{user.own.loans=(await apiGet('/borrower/loans')).map(a=>[a.code,money(a.principal),money(a.emi),a.next_due||'—',a.status]);},
+ elig:async()=>{user.eligibility=await apiGet('/borrower/eligibility');},
+ emi:async()=>{user.emiData=await apiGet('/tools/emi?amount='+ea+'&months='+em);},
+ score:async()=>{user.score=await apiGet('/borrower/credit-score');},
+ risk:async()=>{user.riskData=await apiGet('/borrower/risk-assessment');},
+ prof:async()=>{user.financial=await apiGet('/borrower/financial-profile');},
+ rep:async()=>{user.repayments=await apiGet('/borrower/repayments');user.own.sched=user.repayments.map(x=>[new Date(x.due_date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),money(x.amount),x.status]);},
+ pay:async()=>{user.own.pay=(await apiGet('/borrower/payments')).map(x=>[new Date(x.date+'T00:00:00').toLocaleDateString('en-IN'),x.loan_code,money(x.amount),x.mode,x.status]);},
+ docs:async()=>{user.documents=await apiGet('/borrower/documents');user.own.docs=user.documents.map(x=>[x.name,x.updated_on?new Date(x.updated_on+'T00:00:00').toLocaleDateString('en-IN'):'—',x.status]);},
+ ver:async()=>{user.verifications=await apiGet('/borrower/verification');},
+ agr:async()=>{user.own.agr=(await apiGet('/borrower/agreements')).map(x=>[x.loan_code,x.status,x.signed_on||'—']);},
+ notif:async()=>{const r=await apiGet('/borrower/notifications');user.notifications=r;user.own.notif=r.items.map(x=>[x.message,new Date(x.created_at).toLocaleDateString('en-IN')]);},
+ me:async()=>{user.profile=await apiGet('/borrower/profile');},
+ set:async()=>{user.settings=await apiGet('/borrower/settings');}
+ }[key];
+ if(req)await req();
+}
+function renderPage(){
+ $('#side').innerHTML=`<div class="brand"><b>TH</b>Trusted Hand</div>`+N[role].map(n=>`<button class="nav ${n[0]==view?'on':''}" onclick="go('${n[0]}')">${ic(n[2])}${n[1]}</button>`).join('')+`<button class="nav lo" onclick="logout()">${ic('out')}Logout</button>`;
+ $('#notif-button').classList.toggle('hide',role!=='Borrower');
+ const nv=N[role].find(n=>n[0]==view);$('#ttl').textContent=nv?nv[1]:'Dashboard';const p=$('#page');p.innerHTML=(PG[role][view]||PG.all[view]||(()=>''))();p.classList.remove('fx');void p.offsetWidth;p.classList.add('fx')
+}
+async function render(){if(!user)return;const seq=++loadSequence;try{await loadViewData(view);if(seq===loadSequence)renderPage()}catch(e){if(seq===loadSequence&&user){renderPage();toast(e.message)}}}
+/* ---- ui helpers ---- */
+const ST={Paid:'ok',Verified:'ok',Active:'ok',Approved:'ok','On track':'ok',OK:'ok',Low:'ok',Signed:'ok',Pending:'warn','Under review':'warn',Upcoming:'warn',Medium:'warn','In review':'warn',Flagged:'err',Rejected:'err',High:'err',Missing:'err',Late:'err',Scheduled:'info','Info requested':'info'};
+const bg=c=>ST[c]?`<span class="badge b-${ST[c]}">${esc(c)}</span>`:typeof c==='string'&&/^<(?:button|label)\b/.test(c)?c:esc(c);
+const tbl=(h,r,e='Nothing here yet.')=>`<div class="tw">${r.length?`<table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${bg(c)}</td>`).join('')}</tr>`).join('')}</table>`:`<div class="empty">${esc(e)}</div>`}</div>`;
+const card=(t,b,x='')=>`<div class="card ${x}"><h3>${t}</h3>${b}</div>`;
+const kp=(k,c='g4')=>`<div class="grid ${c}">${k.map(s=>`<div class="card stat"><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>`;
+const mine=k=>user.seed?D[k]:((user.own||{})[k]||[]);
+const bars=(d)=>{const m=Math.max(...d[1]);return `<svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Bar chart">${d[1].map((x,i)=>{const h=x/m*130;return `<rect x="${i*52+10}" y="${140-h}" width="32" height="${h}" rx="6" fill="${i==d[1].length-1?'#3156D9':'#C5D3F7'}"/><text x="${i*52+26}" y="160" text-anchor="middle" font-size="11" fill="#718096">${d[0][i]}</text>`}).join('')}</svg>`};
+const gauge=s=>`<div style="text-align:center"><svg viewBox="0 0 200 120" width="100%" style="max-width:280px"><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#EAF0FF" stroke-width="16" stroke-linecap="round"/><path d="M20 100a80 80 0 0 1 160 0" fill="none" stroke="#3156D9" stroke-width="16" stroke-linecap="round" stroke-dasharray="${251*(s-300)/600} 251"/><text x="100" y="94" text-anchor="middle" font-size="34" font-weight="800" fill="#101B35">${s}</text><text x="100" y="113" text-anchor="middle" font-size="11" fill="#718096">out of 900</text></svg></div>`;
+const fac=(n,x,c)=>`<div style="margin-bottom:12px"><div class="row" style="padding:0;border:0"><span>${esc(n)}</span><b>${x}%</b></div><div class="bar"><i style="width:${x}%;background:${c}"></i></div></div>`;
+const G='#159B72',O='#E5A23B',Rd='#DC5151';
+const verRows=()=>(user.verifications||[]).map(x=>`<div class="row"><span>${x.name}</span>${bg(x.status)}</div>`).join('')||'<div class="empty">Verification details are not available.</div>';
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const emi=(a,m)=>{const r=.012;return a*r*Math.pow(1+r,m)/(Math.pow(1+r,m)-1)};
+const sc=()=>user.score?.score??user.dashboard?.credit_score?.score??null;
+const risk=()=>{const r=user.riskData,f=r?.factors||[];return card('AI risk assessment',f.length?f.map(x=>fac(x.name,x.value,x.impact=='positive'?G:x.impact=='negative'?Rd:O)).join('')+'<p style="color:var(--tx2);font-size:13px">Factors are indicative and are not a lending decision.</p>':'<div class="empty">Your risk profile appears after your first loan application.</div>')};
+const timeline=a=>`<div class="tlm">${a.map(x=>`<div><b>${x[1]}</b><br><span style="color:var(--tx2)">${x[0]}</span></div>`).join('')}</div>`;
+const settingKeys=['email_notifications','emi_reminders','two_factor'];
+const settingLabels=['Email notifications','EMI reminders','Two-factor sign-in (simulated)'];
+const toggles=()=>settingLabels.map((x,i)=>`<label class="tg2"><span>${x}</span><input type="checkbox" ${user.settings?.[settingKeys[i]]?'checked':''} onchange="updateSetting('${settingKeys[i]}',this.checked)" style="accent-color:var(--rb);width:18px;height:18px"></label>`).join('');
+function settingsView(){return toggles()}
+function profileView(){const p=user.profile||{};return `<div class="row"><span>Name</span><b>${esc(p.full_name||user.name)}</b></div><div class="row"><span>Email</span><b>${esc(p.email||user.email)}</b></div><div class="row"><span>Role</span><b>${esc(p.role||role)}</b></div><div class="row"><span>PAN</span><b>${esc(p.pan_masked||'Not provided')}</b></div><label class="lbl" for="profile-name">Update name</label><input id="profile-name" class="inp" value="${esc(p.full_name||user.name)}"><button class="btn sm" style="margin-top:12px" onclick="updateProfile()">Save profile</button>`}
+async function updateSetting(key,value){const next={...(user.settings||{}),[key]:value};try{user.settings=await api('PUT','/borrower/settings',next);toast('Settings saved')}catch(e){toast(e.message);render()}}
+async function updateProfile(){const name=v('profile-name').trim();if(name.length<2)return toast('Enter your full name.');try{user.profile=await api('PATCH','/borrower/profile',{full_name:name});user.name=user.profile.full_name;$('#un').textContent=user.name;toast('Profile updated');render()}catch(e){toast(e.message)}}
+let sel=-1,amt=200000,ten=12,pur='Business',cs=0,hq='',ea=300000,em=12;
+const act=(i,s)=>{D.reqs[i].st=s;toast(s+': '+D.reqs[i].n);render()};
+const PG={
+all:{set:()=>card('Settings',settingsView()),me:()=>card('Profile',profileView()),
+agr:()=>card('Loan agreements',tbl(['Loan','Status','Signed'],mine('agr'),'No agreements yet. One is created when a loan is approved.')),risk:risk},
+Borrower:{
+dash:()=>{const d=user.dashboard||{},k=d.kpis||{},n=k.next_emi;const stats=[['Total borrowed',money(k.total_borrowed)],['Active loans',k.active_loans||0],['Outstanding',money(k.outstanding)],['Next EMI',n?money(n.amount)+' · '+new Date(n.due_date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short'}):'None due']];const apps=(d.recent_applications||[]).map(a=>[a.code,a.purpose,money(a.amount),a.status]);const acts=(d.recent_activity||[]).map(a=>`<div class="row"><span>${esc(a.message)}</span><small style="color:var(--tx2)">${new Date(a.created_at).toLocaleDateString('en-IN')}</small></div>`).join('');const ov=d.repayment_overview;return `<h2 style="color:var(--mn);margin-bottom:14px">Welcome, ${esc(d.greeting_name||user.name.split(' ')[0])}</h2><div class="card hero grid" style="margin-bottom:16px"><div><h3>Need funds? Apply in minutes.</h3><p>Your profile is ready. Start or track an application.</p></div><button class="btn light" onclick="go('apply')">Apply for Loan</button></div>${kp(stats)}<div class="grid g2">${card('Credit score',sc()?gauge(sc()):'<div class="empty">Apply for a loan to get your AI credit score.</div>')}${risk()}</div><div class="grid g2">${card('Recent applications',tbl(['ID','Purpose','Amount','Status'],apps,'No applications yet. Apply for a loan to get started.'))}${card('Repayment overview',ov&&ov.values.some(x=>x>0)?bars([ov.labels,ov.values]):'<div class="empty">Repayments appear once a loan is active.</div>')}</div><div class="grid g2">${card('Recent activity',acts||'<div class="empty">No activity yet.</div>')}${card('Verification status',verRows())}</div>`},
+apply:()=>card('Apply for a loan',`<label class="lbl">Amount</label><div class="big">${inr(amt)}</div><input type="range" min="25000" max="500000" step="5000" value="${amt}" aria-label="Loan amount" oninput="amt=+this.value;go2()"><label class="lbl">Tenure</label><div class="chips">${[6,12,18,24].map(t=>`<button class="chip ${t==ten?'on':''}" onclick="ten=${t};render()">${t} months</button>`).join('')}</div><label class="lbl">Purpose</label><div class="chips">${['Business','Education','Medical','Personal','Agriculture'].map(p=>`<button class="chip ${p==pur?'on':''}" onclick="pur='${p}';render()">${p}</button>`).join('')}</div><p style="margin:16px 0;color:var(--tx2)">Estimated EMI <b id="ee" style="color:var(--mn)">${inr(emi(amt,ten))}</b> a month</p><button class="btn" onclick="submitApp()">Submit application</button>`,'" style="max-width:620px'),
+apps:()=>card('My applications',tbl(['ID','Purpose','Amount','Tenure','Status'],mine('apps'),'No applications yet. Choose Apply for Loan to begin.')),
+loans:()=>card('Active loans',tbl(['Loan','Principal','EMI','Next due','Status'],mine('loans'),'No active loans yet.')),
+elig:()=>{const f=user.eligibility||{};return card('Loan eligibility',`<div class="big">${money(f.max_amount)}</div><p style="color:var(--tx2);margin-bottom:12px">Estimated maximum for ${f.tenure_months||24} months, keeping all EMIs under 40% of income.</p><div class="row"><span>Monthly income</span><b>${money(f.monthly_income)}</b></div><div class="row"><span>Existing obligations</span><b>${money(f.existing_obligations)}</b></div><div class="row"><span>Room for new EMI</span><b>${money(f.emi_room)}</b></div>`)},
+emi:()=>{const d=user.emiData||{};return card('EMI calculator',`<label class="lbl">Loan amount</label><div class="big">${inr(ea)}</div><input type="range" min="25000" max="1000000" step="5000" value="${ea}" aria-label="Amount" oninput="ea=+this.value;go2(1)"><label class="lbl">Tenure: <b id="et">${em}</b> months</label><input type="range" min="6" max="60" step="6" value="${em}" aria-label="Tenure" oninput="em=+this.value;go2(1)"><div class="row" style="margin-top:14px"><span>Monthly EMI</span><b id="eo">${money(d.emi)}</b></div><div class="row"><span>Total interest</span><b id="ei">${money(d.total_interest)}</b></div><div class="row"><span>Total payable</span><b id="ep">${money(d.total_payable)}</b></div>`,' style="max-width:620px"')},
+score:()=>{const s=user.score;return card('AI credit score',s&&s.score?gauge(s.score)+`<p style="text-align:center;margin-top:6px">${bg(s.risk_band)} risk band</p>`:'<div class="empty">Not scored yet. Submit a loan application and our AI will score you.</div>')},
+prof:()=>{const f=user.financial;return card('Financial profile',f?Object.entries({Profession:f.profession,'Monthly income':money(f.monthly_income),'Income source':f.income_source,'Monthly expenses':money(f.monthly_expenses),'Loan obligations':money(f.existing_obligations),'Loan purpose':f.loan_purpose,'Requested amount':money(f.requested_amount),'Preferred tenure':f.tenure_months+' months'}).map(e=>`<div class="row"><span>${e[0]}</span><b>${e[1]}</b></div>`).join(''):'<div class="empty">No profile saved.</div>')},
+rep:()=>card('Repayment schedule',tbl(['Due date','EMI','Status',''],(user.repayments||[]).map(r=>[new Date(r.due_date+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),money(r.amount),r.status,r.status=='Upcoming'?`<button class="btn sm" onclick="payEmi(${r.id})">Pay now</button>`:'']),'No repayments due.')),
+pay:()=>card('Payment history',tbl(['Date','Loan','Amount','Mode','Status'],mine('pay'),'No payments yet.')),
+docs:()=>card('Documents',`<div class="row"><select id="upload-name" class="inp" style="max-width:230px"><option>Address proof</option><option>Bank statement</option><option>PAN card</option><option>Income proof</option><option>Other document</option></select><label class="btn sec sm" for="new-document">Choose file</label><input id="new-document" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden onchange="uploadSelectedDocument(this)"></div>`+tbl(['Document','Updated','Status',''],(user.documents||[]).map(d=>[d.name,d.updated_on?new Date(d.updated_on+'T00:00:00').toLocaleDateString('en-IN'):'—',d.status,`<label class="btn sec sm" for="file-${d.id}">Replace</label><input id="file-${d.id}" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden onchange="uploadDocumentById(${d.id},this)">`]),'No documents yet.')),
+ver:()=>card('Verification status',verRows()),
+notif:()=>card('Notifications',`<button class="btn sec sm" onclick="markNotificationsRead()">Mark all as read</button>`+((user.notifications?.items||[]).map(n=>`<div class="row"><span>${esc(n.message)}</span><small style="color:var(--tx2)">${new Date(n.created_at).toLocaleDateString('en-IN')}</small></div>`).join('')||'<div class="empty">You are all caught up.</div>'))},};
+PG.Borrower.risk=risk;
+const previewNotice=`<div class="sim"><b>Demo preview:</b> figures are sample data; changes are not saved and no lending decisions are made.</div>`;
+PG.Lender={
+dash:()=>previewNotice+kp(D.kpi.Lender)+`<div class="grid g2">${card('Pending requests',tbl(['ID','Borrower','Amount','Purpose','Risk'],D.reqs.map(x=>[x.id,x.n,x.amt,x.p,x.risk])))}${card('Active loans',tbl(['Loan','Borrower','Principal','Next due','Status'],D.lact))}</div>`,
+requests:()=>previewNotice+card('Loan requests',tbl(['ID','Borrower','Amount','Purpose','Income','Credit score','Risk','Status'],D.reqs.map(x=>[x.id,x.n,x.amt,x.p,x.inc,x.score,x.risk,x.st]))),
+borrowers:()=>previewNotice+card('Borrower overview',tbl(['Borrower','Credit score','Risk','Active loans'],D.lb)),
+loans:()=>previewNotice+card('Active loans',tbl(['Loan','Borrower','Principal','Next due','Status'],D.lact)),
+repayments:()=>previewNotice+card('Repayment tracking',tbl(['Due date','Loan','Amount','Status'],D.lrep))
+};
+PG.Admin={
+dash:()=>previewNotice+kp(D.kpi.Admin)+`<div class="grid g2">${card('Verification queue',tbl(['Applicant','Review item'],D.kyc))}${card('Recent loans',tbl(['Loan','Borrower','Amount','Status'],D.aloans))}</div>`,
+users:()=>previewNotice+card('Users',tbl(['Name','Role','Status'],D.ausers)),
+verifications:()=>previewNotice+card('Verification queue',tbl(['Applicant','Review item'],D.kyc)),
+loans:()=>previewNotice+card('Loan monitoring',tbl(['Loan','Borrower','Amount','Status'],D.aloans)),
+products:()=>previewNotice+card('Loan products',tbl(['Product','Amount range','Rate','Tenure','Status'],D.prod))
+};
+async function go2(t){if(t){const amount=ea,months=em;$('#et').textContent=months;try{const d=await apiGet('/tools/emi?amount='+amount+'&months='+months);if(amount===ea&&months===em){$('#eo').textContent=money(d.emi);$('#ei').textContent=money(d.total_interest);$('#ep').textContent=money(d.total_payable)}}catch(e){toast(e.message)}}else{$('#ee').textContent=inr(emi(amt,ten));const big=document.querySelector('#page .big');if(big)big.textContent=inr(amt)}}
+async function submitApp(){try{await apiPost('/borrower/applications',{amount:amt,tenure_months:ten,purpose:pur});toast('Application submitted. Our AI is reviewing it.');view='apps';render()}catch(e){toast(e.message)}}
+async function payEmi(id){try{const r=await apiPost('/borrower/repayments/'+id+'/pay',{mode:'UPI'});toast(r.message);render()}catch(e){toast(e.message)}}
+async function uploadDocument(name,input){const file=input.files&&input.files[0];if(!file)return;const body=new FormData();body.append('name',name);body.append('file',file);try{const r=await api('POST','/borrower/documents',body);toast(r.name+' uploaded');render()}catch(e){toast(e.message);input.value=''}}
+function uploadDocumentById(id,input){const d=(user.documents||[]).find(x=>x.id===id);if(d)uploadDocument(d.name,input)}
+function uploadSelectedDocument(input){uploadDocument(v('upload-name'),input)}
+async function markNotificationsRead(){try{await apiPost('/borrower/notifications/read-all');toast('Notifications marked as read');render()}catch(e){toast(e.message)}}
+async function completeRegistration(){try{await apiPost('/onboarding/complete');reg.done=true;start({name:reg.name,email:reg.email,role:'Borrower'})}catch(e){bad(e.message)}}
+function acceptMe(r){const u={name:r.user.full_name,email:r.user.email,role:r.user.role,done:r.onboarding.done};if(u.done){start(u);return}reg={...u,step:r.onboarding.step+1,panOk:r.onboarding.pan_status==='verified',panSent:r.onboarding.pan_status==='otp_sent',aOk:r.onboarding.aadhaar_verified,profileSaved:r.onboarding.profile_saved,faceOk:r.onboarding.face_verified,fs:r.onboarding.face_verified?3:0};mode='reg';$('#splash').classList.add('hide');$('#app').classList.add('hide');$('#auth').classList.remove('hide');draw()}
+async function restoreSession(){let t;try{t=sessionStorage.getItem(API_TOKEN)}catch(e){}if(!t)return;try{acceptMe(await apiGet('/auth/me'))}catch(e){toast(e.message)}}
+restoreSession();
+</script>
+</body>
+</html>
